@@ -3,7 +3,11 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home.index');
+Route::get('/galeri', [App\Http\Controllers\HomeController::class, 'galeri'])->name('home.galeri');
+Route::get('/kalender', [App\Http\Controllers\HomeController::class, 'galeri'])->name('home.kalender');
+Route::get('/ppdb', [App\Http\Controllers\HomeController::class, 'galeri'])->name('home.ppdb');
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');

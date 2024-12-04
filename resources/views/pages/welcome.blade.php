@@ -1,6 +1,6 @@
 <x-guest-layout>
-    @include('layouts.home-navigation')
-    <section class="min-h-96 bg-zinc-600 px-8">
+    @include('layouts.home-header')
+    <section class="via-primary relative min-h-96 overflow-clip bg-gradient-to-r from-blue-800 from-10% via-30% px-8">
         <div class="bg flex h-96 w-1/2 flex-col justify-center">
             <div class="flex items-center gap-2">
                 <div class="min-w-[200px] max-w-[200px] flex-1">
@@ -28,5 +28,28 @@
                 </a>
             </div>
         </div>
+        <div class="absolute -top-48 right-0 -z-10 w-[1000px]">
+            <img src="{{ Vite::asset('resources/images/default-carousel.jpg') }}" alt="logo" class="" />
+        </div>
     </section>
+    <section class="px-8 py-4">
+        <h1 class="mb-4 text-center text-xl font-bold">Struktur Organisasi</h1>
+        <div class="flex justify-center gap-4">
+            <div class="w-[600px] bg-zinc-600"></div>
+            <div class="bg-primary w-[400px] p-4 text-white">
+                <ul class="space-y-4">
+                    @for ($i = 0; $i < 5; $i++)
+                        <li class="">
+                            <p class="text-xs leading-none">
+                                Kepala Sekolah
+                                <span class="block text-lg font-bold">John Doe</span>
+                            </p>
+                        </li>
+                    @endfor
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    @include('layouts.home-footer')
 </x-guest-layout>

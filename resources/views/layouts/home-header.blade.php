@@ -1,4 +1,4 @@
-<nav class="flex items-center justify-between bg-blue-800 px-8 py-2 text-white">
+<nav class="bg-primary flex items-center justify-between px-8 py-2 text-white">
     <!--logo-->
     <section class="flex gap-2">
         <div class="h-16 w-16">
@@ -19,7 +19,7 @@
         <ul class="flex gap-4">
             @foreach ($dashboardMenu as $menu)
                 <li>
-                    <a href="{{ $menu['url'] }}" class="hover:underline">
+                    <a href="{{ route($menu['route']) }}" class="hover:underline">
                         {{ $menu['label'] }}
                     </a>
                 </li>
