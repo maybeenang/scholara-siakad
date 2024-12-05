@@ -16,6 +16,8 @@ export default {
             },
             colors: {
                 primary: "#111B51",
+                yellowCustom: "#DFDF24",
+                bgColor: "#E2E8F0",
             },
         },
     },

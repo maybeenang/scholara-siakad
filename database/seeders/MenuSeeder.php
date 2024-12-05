@@ -69,5 +69,66 @@ class MenuSeeder extends Seeder
         ];
 
         Menu::insert($menus);
+
+        $dashboardMenu = [
+            [
+                'label' => 'Data Guru',
+                'route' => 'dashboard',
+                'icon' => 'fa-solid fa-person-chalkboard',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Data Siswa',
+                'route' => 'dashboard',
+                'icon' => 'fa-solid fa-graduation-cap',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Jadwal Mata Pelajaran',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Jadwal Mata Pelajaran',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Modul Pembelajaran',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Kelola Kelas',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Kehadiran Siswa',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Pemilihan Mata Pelajaran Pilihan',
+                'route' => 'dashboard',
+                'icon' => 'fas fa-tachometer-alt',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+        ];
+
+        Menu::insert($dashboardMenu);
     }
 }

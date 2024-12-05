@@ -17,7 +17,7 @@
     <!--menu-->
     <section class="flex items-center gap-4">
         <ul class="flex gap-8">
-            @foreach ($dashboardMenu as $menu)
+            @foreach ($homeMenu as $menu)
                 <li>
                     <a href="{{ route($menu['route']) }}" class="flex items-center gap-2 hover:underline">
                         <i class="{{ $menu['icon'] }} text-sm"></i>
@@ -26,8 +26,8 @@
                 </li>
             @endforeach
         </ul>
-        <a href="">
-            <button class="rounded bg-[#DFDF24] px-4 py-1 text-blue-800">
+        <a href="{{ route('login') }}">
+            <button class="bg-yellowCustom rounded px-4 py-1 text-blue-800">
                 <i class="fa-solid fa-right-to-bracket"></i>
                 Masuk
             </button>

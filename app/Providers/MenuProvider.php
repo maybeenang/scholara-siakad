@@ -26,7 +26,8 @@ class MenuProvider extends ServiceProvider
         View::composer('*', function ($view) {
             $menuService = app(MenuService::class);
             $view->with([
-                'dashboardMenu' => $menuService->dashboardMenu()
+                'dashboardMenu' => $menuService->dashboardMenu(),
+                'homeMenu' => $menuService->homeMenu(),
             ]);
         });
     }
