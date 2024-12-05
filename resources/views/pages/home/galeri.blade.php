@@ -6,15 +6,19 @@
         <div class="mt-4 flex w-full">
             <nav class="w-[200px]">
                 <ul class="space-y-4">
-                    <li>Foto</li>
-                    <li>Video</li>
+                    <li>
+                        <a href="{{ route('home.galeri') }}">Foto</a>
+                    </li>
+                    <li>
+                        <a href="{{ route('home.galeri.video') }}">Video</a>
+                    </li>
                 </ul>
             </nav>
             <section class="w-full">
-                <div class="grid grid-cols-3 gap-4">
+                <div class="grid grid-cols-4 gap-4">
                     @for ($i = 0; $i < 24; $i++)
                         <div class="flex h-64 flex-col rounded-lg border border-zinc-200 bg-white p-2 shadow-lg">
-                            <div class="h-full w-full rounded-lg bg-zinc-100"></div>
+                            <div class="h-full w-full rounded-lg bg-zinc-300"></div>
 
                             <div class="mt-2">
                                 <h1 class="text-sm font-bold">Judul Foto</h1>

@@ -1,4 +1,4 @@
-<nav class="bg-primary flex items-center justify-between px-8 py-2 text-white">
+<nav class="flex items-center justify-between bg-primary px-8 py-2 text-white">
     <!--logo-->
     <section class="flex gap-2">
         <div class="h-16 w-16">
@@ -16,17 +16,21 @@
 
     <!--menu-->
     <section class="flex items-center gap-4">
-        <ul class="flex gap-4">
+        <ul class="flex gap-8">
             @foreach ($dashboardMenu as $menu)
                 <li>
-                    <a href="{{ route($menu['route']) }}" class="hover:underline">
+                    <a href="{{ route($menu['route']) }}" class="flex items-center gap-2 hover:underline">
+                        <i class="{{ $menu['icon'] }} text-sm"></i>
                         {{ $menu['label'] }}
                     </a>
                 </li>
             @endforeach
         </ul>
         <a href="">
-            <button class="rounded-md bg-white px-4 py-1 text-blue-800">Masuk</button>
+            <button class="rounded bg-[#DFDF24] px-4 py-1 text-blue-800">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Masuk
+            </button>
         </a>
     </section>
 </nav>
