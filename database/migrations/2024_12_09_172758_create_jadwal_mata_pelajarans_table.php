@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('jadwal_mata_pelajarans', function (Blueprint $table) {
+        Schema::create('jadwal_mata_pelajaran', function (Blueprint $table) {
             $table->id();
+            $table->string('hari');
+            $table->time('jam_mulai');
+            $table->time('jam_selesai');
             $table->timestamps();
         });
     }
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('jadwal_mata_pelajarans');
+        Schema::dropIfExists('jadwal_mata_pelajaran');
     }
 };

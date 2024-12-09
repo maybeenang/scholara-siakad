@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('kelas', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('nomor');
+            $table->string('kelas');
+            $table->foreignId('tahun_akademik_id')->constrained('tahun_akademik');
             $table->timestamps();
         });
     }
