@@ -47,8 +47,10 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             MenuSeeder::class,
-            TahunAjaranSeeder::class,
+            TahunAkademikSeeder::class,
             KelasSeeder::class,
+            MataPelajaranSeeder::class,
+            JadwalMataPelajaranSeeder::class,
         ]);
     }
 }

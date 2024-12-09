@@ -18,4 +18,14 @@ class MataPelajaran extends Model
     {
         return $this->belongsTo(Kelas::class);
     }
+
+    public function guru()
+    {
+        return $this->belongsTo(Guru::class);
+    }
+
+    public function jadwalMataPelajarans()
+    {
+        return $this->hasMany(JadwalMataPelajaran::class);
+    }
 }

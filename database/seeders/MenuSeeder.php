@@ -87,7 +87,7 @@ class MenuSeeder extends Seeder
             ],
             [
                 'label' => 'Jadwal Mata Pelajaran',
-                'route' => 'dashboard',
+                'route' => 'admin.jadwal-mata-pelajaran.index',
                 'icon' => 'fa-solid fa-calendar-days',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,

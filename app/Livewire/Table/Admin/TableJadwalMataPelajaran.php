@@ -4,6 +4,7 @@ namespace App\Livewire\Table\Admin;
 
 use App\Helpers\Column;
 use App\Livewire\BaseTable;
+use App\Models\JadwalMataPelajaran;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -13,19 +14,17 @@ class TableJadwalMataPelajaran extends BaseTable
 
     public function query(): Builder
     {
-        return User::query()->with([
-            'siswa',
-            'jenisKelamin',
-        ])->role('siswa');
+        return JadwalMataPelajaran::query()->with([]);
     }
 
     public function columns(): array
     {
         return [
-            Column::make('name', 'Nama'),
-            Column::make('siswa.nisn', 'NISN'),
-            Column::make('jenisKelamin.name', 'Jenis Kelamin'),
-            Column::make('telepon', 'Telepon'),
+            Column::make('mataPelajaran.kelas.kelas', 'Kelas'),
+            Column::make('hari', 'Hari'),
+            Column::make('jam', 'Jam'),
+            Column::make('mataPelajaran.name', 'Mata Pelajaran'),
+            Column::make('mataPelajaran.guru.user.name', 'Guru'),
             Column::make('id', ' ')->component('columns.actions.admin.aksi-table-guru'),
         ];
     }

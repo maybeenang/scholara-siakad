@@ -20,7 +20,7 @@ return new class extends Migration
         });
 
         Schema::table('jadwal_mata_pelajaran', function (Blueprint $table) {
-            $table->foreignId('mata_pelajaran_id')->constrained('mata_pelajarans');
+            $table->foreignId('mata_pelajaran_id')->constrained('mata_pelajaran');
         });
     }
 
