@@ -24,34 +24,9 @@
                     TAMBAH
                 </button>
             </div>
-            <div class="rounded-md border border-zinc-300">
-                <table class="w-full">
-                    <thead>
-                        <tr class="border-b border-zinc-300 text-left">
-                            <th class="w-10 p-2">No</th>
-                            <th class="p-2">Nama</th>
-                            <th class="p-2">NUPTK</th>
-                            <th class="p-2">Jenis Kelamin</th>
-                            <th class="p-2">Telepon</th>
-                            <th class="p-2"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for ($i = 0; $i < 10; $i++)
-                            <tr class="border-b border-zinc-300">
-                                <td class="p-2 text-center">{{ $i + 1 }}</td>
-                                <td class="p-2">Nama Guru</td>
-                                <td class="p-2">1234567812345678</td>
-                                <td class="p-2">Laki-laki</td>
-                                <td class="p-2">1234567812345678</td>
-                                <td class="p-2">
-                                    <button class="rounded bg-primary px-2 py-1 text-white">Detail</button>
-                                </td>
-                            </tr>
-                        @endfor
-                    </tbody>
-                </table>
-            </div>
+
+            <!--table-->
+            <livewire:table.admin.table-guru />
         </div>
     </section>
 </x-app-layout>

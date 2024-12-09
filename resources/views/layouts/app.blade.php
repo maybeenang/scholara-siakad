@@ -20,11 +20,12 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
     </head>
     <body class="font-sans antialiased">
         @include('layouts.app-header')
 
-        <div class="bg-bgColor flex min-h-screen pl-4 pt-4">
+        <div class="flex min-h-screen bg-bgColor pl-4 pt-4">
             <!-- Page Content -->
             @include('layouts.app-sidebar')
 
@@ -34,5 +35,8 @@
         </div>
 
         @include('layouts.app-footer')
+
+        @livewireScripts
+        @stack('scripts')
     </body>
 </html>
