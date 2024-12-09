@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -12,8 +13,6 @@ abstract class BaseTable extends Component
     public $search = '';
 
     public $perPage = 10;
-
-    public $title = 'Data Table';
 
     public abstract function query(): \Illuminate\Database\Eloquent\Builder;
 
