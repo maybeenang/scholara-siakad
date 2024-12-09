@@ -31,6 +31,19 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@admin.com',
         ])->assignRole($admin);
 
+        // fillable siswa
+        //
+        /*'nisn',*/
+        /*'status_keluarga',*/
+        /*'ttl',*/
+        /*'anak_ke',*/
+        /*'agama',*/
+        /*'alamat',*/
+        /*'asal_sekolah',*/
+        /*'tgl_masuk',*/
+        /*'diterima_kelas',*/
+        /*'status',*/
+
         User::factory(100)->create()->each(function ($user) use ($guru, $siswa) {
             if ($user->id % 2 == 0) {
                 $user->assignRole($guru);
@@ -41,6 +54,15 @@ class DatabaseSeeder extends Seeder
                 $user->assignRole($siswa);
                 $user->siswa()->create([
                     'nisn' => $user->id . '1234567890',
+                    'status_keluarga' => fake()->randomElement(['Anak kandung', 'Anak tiri', 'Anak angkat']),
+                    'ttl' => fake()->city() . ', ' . fake()->date(),
+                    'anak_ke' => fake()->numberBetween(1, 10),
+                    'agama' => fake()->randomElement(['Islam', 'Kristen', 'Katolik', 'Hindu', 'Budha', 'Konghucu']),
+                    'alamat' => fake()->address(),
+                    'asal_sekolah' => fake()->company(),
+                    'tgl_masuk' => fake()->date(),
+                    'diterima_kelas' => fake()->randomElement(['X', 'XI', 'XII']),
+                    'status' => fake()->randomElement(['Aktif', 'Tidak Aktif']),
                 ]);
             }
         });
@@ -52,5 +74,8 @@ class DatabaseSeeder extends Seeder
             MataPelajaranSeeder::class,
             JadwalMataPelajaranSeeder::class,
         ]);
+
+        // clear all cache
+        cache()->flush();
     }
 }

@@ -11,6 +11,15 @@ class Siswa extends Model
     protected $fillable = [
         'user_id',
         'nisn',
+        'status_keluarga',
+        'ttl',
+        'anak_ke',
+        'agama',
+        'alamat',
+        'asal_sekolah',
+        'tgl_masuk',
+        'diterima_kelas',
+        'status',
     ];
 
 

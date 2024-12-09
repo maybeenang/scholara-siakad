@@ -12,6 +12,8 @@ class TableGuru extends BaseTable
 
     public $actionView = 'components.actions.admin.table-guru-action';
 
+    public $route = 'admin.guru';
+
     public function query(): Builder
     {
         return User::query()->with([
@@ -27,7 +29,7 @@ class TableGuru extends BaseTable
             Column::make('guru.nuptk', 'NUPTK'),
             Column::make('jenisKelamin.name', 'Jenis Kelamin'),
             Column::make('telepon', 'Telepon'),
-            Column::make('id', ' ')->component('columns.actions.admin.aksi-table-guru'),
+            Column::make('id', ' ')->component('columns.actions.admin.aksi-detail'),
         ];
     }
 }

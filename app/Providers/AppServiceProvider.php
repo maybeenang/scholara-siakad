@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,5 +21,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        //
+        Blade::directive('normalCase', function ($expression) {
+            // return from snake_case to normal case with ucwords
+            return "<?php echo ucwords(str_replace('_', ' ', $expression)); ?>";
+        });
     }
 }

@@ -94,7 +94,7 @@ class MenuSeeder extends Seeder
             ],
             [
                 'label' => 'Modul Pembelajaran',
-                'route' => 'dashboard',
+                'route' => 'admin.modul-pembelajaran.index',
                 'icon' => 'fa-solid fa-book',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,

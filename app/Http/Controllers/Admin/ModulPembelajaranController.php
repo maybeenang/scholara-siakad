@@ -12,7 +12,7 @@ class ModulPembelajaranController extends Controller
      */
     public function index()
     {
-        //
+        return view('pages.admin.modul-pembelajaran.index');
     }
 
     /**

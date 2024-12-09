@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Siswa;
 use App\Services\SiswaService;
 use Illuminate\Http\Request;
 
@@ -39,9 +40,10 @@ class SiswaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Siswa $siswa)
     {
-        //
+        $dataDiri = $this->siswaService->getDataDiriSiswa($siswa);
+        return view('pages.admin.siswa.show', compact('dataDiri', 'siswa'));
     }
 
     /**
