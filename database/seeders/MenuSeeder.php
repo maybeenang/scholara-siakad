@@ -101,7 +101,7 @@ class MenuSeeder extends Seeder
             ],
             [
                 'label' => 'Kelola Kelas',
-                'route' => 'dashboard',
+                'route' => 'admin.kelas.index',
                 'icon' => 'fa-solid fa-door-closed',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,

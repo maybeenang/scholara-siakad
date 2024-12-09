@@ -24,4 +24,9 @@ class Kelas extends Model
     {
         return $this->hasMany(MataPelajaran::class);
     }
+
+    public function getShortNameAttribute()
+    {
+        return $this->kelas . '-' . $this->nomor;
+    }
 }

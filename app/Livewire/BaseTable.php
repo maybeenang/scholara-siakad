@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -12,6 +13,8 @@ abstract class BaseTable extends Component
 
     #[Url()]
     public $search = '';
+
+    public $searchColumns = ['name'];
 
     public $actionView = '';
 
@@ -26,10 +29,17 @@ abstract class BaseTable extends Component
 
     public abstract function columns(): array;
 
+    #[Computed()]
     public function data()
     {
         return $this->query()
-            ->when($this->search, fn($query, $search) => $query->where('name', 'like', "%$search%"))
+            ->when($this->search, function ($query) {
+                $query->where(function ($query) {
+                    foreach ($this->searchColumns as $column) {
+                        $query->orWhere($column, 'like', '%' . $this->search . '%');
+                    }
+                });
+            })
             ->paginate($this->perPage);
     }
 

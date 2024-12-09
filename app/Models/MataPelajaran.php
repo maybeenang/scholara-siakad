@@ -12,6 +12,7 @@ class MataPelajaran extends Model
         'name',
         'kelas_id',
         'guru_id',
+        'modul'
     ];
 
     public function kelas()

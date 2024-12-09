@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('mata_pelajaran', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('modul')->nullable();
             $table->foreignId('guru_id')->constrained('guru');
             $table->foreignId('kelas_id')->constrained('kelas');
             $table->timestamps();

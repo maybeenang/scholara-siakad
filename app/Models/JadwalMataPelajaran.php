@@ -8,6 +8,7 @@ class JadwalMataPelajaran extends Model
 {
     protected $table = 'jadwal_mata_pelajaran';
 
+
     protected $fillable = [
         'mata_pelajaran_id',
         'hari',
