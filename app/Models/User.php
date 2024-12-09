@@ -13,6 +13,8 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, HasRoles;
 
+    protected $with = ['jenisKelamin'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -46,6 +48,11 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getFirstRoleAttribute()
+    {
+        return $this->getRoleNames()->first();
     }
 
     public function jenisKelamin()

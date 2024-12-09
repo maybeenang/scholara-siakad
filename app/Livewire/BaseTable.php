@@ -10,7 +10,15 @@ abstract class BaseTable extends Component
 {
     use WithPagination;
 
+    #[Url()]
     public $search = '';
+
+    public $actionView = '';
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
 
     public $perPage = 10;
 
@@ -20,7 +28,9 @@ abstract class BaseTable extends Component
 
     public function data()
     {
-        return $this->query()->paginate($this->perPage);
+        return $this->query()
+            ->when($this->search, fn($query, $search) => $query->where('name', 'like', "%$search%"))
+            ->paginate($this->perPage);
     }
 
     public function render()

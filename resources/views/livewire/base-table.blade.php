@@ -1,4 +1,14 @@
 <div>
+    <div class="my-2 flex items-center justify-between">
+        <input
+            type="text"
+            placeholder="Filter nama"
+            class="rounded border-zinc-300"
+            wire:model.live.debounce.500ms="search"
+        />
+
+        @includeWhen($actionView !== '', $actionView)
+    </div>
     <div class="relative rounded-md border border-zinc-300">
         <table class="w-full">
             <thead>
@@ -51,7 +61,7 @@
         <!--loading overlay-->
         <div
             wire:loading.flex
-            wire:target="gotoPage, nextPage, previousPage"
+            wire:target="gotoPage, nextPage, previousPage, search"
             class="absolute top-0 flex h-full w-full items-center justify-center bg-white/20 backdrop-blur-sm"
         >
             <span class="text-2xl font-semibold">Loading...</span>

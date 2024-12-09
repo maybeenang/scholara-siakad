@@ -5,25 +5,18 @@
             <div class="grid grid-cols-2 rounded border border-zinc-300 p-2 text-center">
                 <div class="divide-y">
                     <h2 class="py-2 font-semibold text-green-500">LAKI-LAKI</h2>
-                    <h3 class="py-4 text-2xl font-semibold">18</h3>
+                    <h3 class="py-4 text-2xl font-semibold">{{ $jumlahGuru->lakiLaki }}</h3>
                 </div>
 
                 <div class="divide-y">
-                    <h2 class="py-2 font-semibold text-green-500">LAKI-LAKI</h2>
-                    <h3 class="py-4 text-2xl font-semibold">18</h3>
+                    <h2 class="py-2 font-semibold text-green-500">PEREMPUAN</h2>
+                    <h3 class="py-4 text-2xl font-semibold">{{ $jumlahGuru->perempuan }}</h3>
                 </div>
             </div>
         </div>
 
         <div class="space-y-2 rounded border border-zinc-300 p-2">
             <h1 class="font-semibold">SEMUA GURU</h1>
-            <div class="flex items-center justify-between">
-                <input type="text" placeholder="Filter nama" class="rounded border-zinc-300" />
-                <button class="bg-green-500 px-4 py-2 font-semibold text-white">
-                    <i class="fa-solid fa-user-plus"></i>
-                    TAMBAH
-                </button>
-            </div>
 
             <!--table-->
             <livewire:table.admin.table-guru />

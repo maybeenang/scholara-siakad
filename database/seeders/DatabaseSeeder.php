@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
     {
 
         JenisKelamin::insert([
-            ['name' => 'Laki-laki'],
-            ['name' => 'Perempuan'],
+            ['name' => 'L'],
+            ['name' => 'P'],
         ]);
 
         $admin = Role::create(['name' => 'admin']);

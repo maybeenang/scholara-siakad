@@ -22,7 +22,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased" x-data>
         @include('layouts.app-header')
 
         <div class="flex min-h-screen bg-bgColor pl-4 pt-4">

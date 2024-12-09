@@ -8,6 +8,8 @@ class Guru extends Model
 {
     protected $table = 'guru';
 
+    protected $with = ['user'];
+
     protected $fillable = [
         'user_id',
         'nuptk',

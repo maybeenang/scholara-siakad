@@ -73,14 +73,14 @@ class MenuSeeder extends Seeder
         $dashboardMenu = [
             [
                 'label' => 'Data Guru',
-                'route' => 'dashboard',
+                'route' => 'admin.guru.index',
                 'icon' => 'fa-solid fa-person-chalkboard',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,
             ],
             [
                 'label' => 'Data Siswa',
-                'route' => 'dashboard',
+                'route' => 'admin.siswa.index',
                 'icon' => 'fa-solid fa-graduation-cap',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,
