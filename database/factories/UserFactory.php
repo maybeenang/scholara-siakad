@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Option;
+use App\Models\OptionCategory;
+use App\Services\OptionService;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -11,6 +14,7 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
+
     /**
      * The current password being used by the factory.
      */
@@ -23,10 +27,12 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $jenisKelamins = (new OptionService())->getOptionsByCategoryKey('jenis_kelamin');
+
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'jenis_kelamin_id' => fake()->numberBetween(1, 2),
+            'jenis_kelamin_id' => array_rand($jenisKelamins),
             'telepon' => fake()->phoneNumber(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),

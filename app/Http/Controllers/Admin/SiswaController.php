@@ -43,15 +43,20 @@ class SiswaController extends Controller
     public function show(Siswa $siswa)
     {
         $dataDiri = $this->siswaService->getDataDiriSiswa($siswa);
-        return view('pages.admin.siswa.show', compact('dataDiri', 'siswa'));
+        $dataOrangTua = $this->siswaService->getDataOrangTuaSiswa($siswa);
+        return view('pages.admin.siswa.show', compact('dataDiri', 'siswa', 'dataOrangTua'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Siswa $siswa)
     {
-        //
+        $formDataDiri = $this->siswaService->getFormEditDataDiriSiswa($siswa);
+        return view('pages.admin.siswa.edit', compact(
+            'siswa',
+            'formDataDiri'
+        ));
     }
 
     /**

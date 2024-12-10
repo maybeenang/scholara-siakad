@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\JenisKelamin;
 use App\Models\User;
+use App\Services\OptionService;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
@@ -16,14 +16,16 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
 
-        JenisKelamin::insert([
-            ['name' => 'L'],
-            ['name' => 'P'],
-        ]);
+        $this->call(OptionSeeder::class);
+
 
         $admin = Role::create(['name' => 'admin']);
         $guru = Role::create(['name' => 'guru']);
         $siswa = Role::create(['name' => 'siswa']);
+
+        $agamas = (new OptionService())->getOptionsByCategoryKey('agama');
+
+        $statusKeluarga = (new OptionService())->getOptionsByCategoryKey('status_keluarga');
 
 
         User::factory()->create([
@@ -31,20 +33,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@admin.com',
         ])->assignRole($admin);
 
-        // fillable siswa
-        //
-        /*'nisn',*/
-        /*'status_keluarga',*/
-        /*'ttl',*/
-        /*'anak_ke',*/
-        /*'agama',*/
-        /*'alamat',*/
-        /*'asal_sekolah',*/
-        /*'tgl_masuk',*/
-        /*'diterima_kelas',*/
-        /*'status',*/
-
-        User::factory(100)->create()->each(function ($user) use ($guru, $siswa) {
+        User::factory(100)->create()->each(function ($user) use ($guru, $siswa, $agamas, $statusKeluarga) {
             if ($user->id % 2 == 0) {
                 $user->assignRole($guru);
                 $user->guru()->create([
@@ -54,10 +43,10 @@ class DatabaseSeeder extends Seeder
                 $user->assignRole($siswa);
                 $user->siswa()->create([
                     'nisn' => $user->id . '1234567890',
-                    'status_keluarga' => fake()->randomElement(['Anak kandung', 'Anak tiri', 'Anak angkat']),
+                    'status_keluarga_id' => array_rand($statusKeluarga),
                     'ttl' => fake()->city() . ', ' . fake()->date(),
+                    'agama_id' => array_rand($agamas),
                     'anak_ke' => fake()->numberBetween(1, 10),
-                    'agama' => fake()->randomElement(['Islam', 'Kristen', 'Katolik', 'Hindu', 'Budha', 'Konghucu']),
                     'alamat' => fake()->address(),
                     'asal_sekolah' => fake()->company(),
                     'tgl_masuk' => fake()->date(),

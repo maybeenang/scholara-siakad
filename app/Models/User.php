@@ -57,7 +57,7 @@ class User extends Authenticatable
 
     public function jenisKelamin()
     {
-        return $this->belongsTo(JenisKelamin::class);
+        return $this->belongsTo(Option::class, 'jenis_kelamin_id');
     }
 
     public function siswa()
