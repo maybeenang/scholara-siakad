@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,5 +27,7 @@ class AppServiceProvider extends ServiceProvider
             // return from snake_case to normal case with ucwords
             return "<?php echo ucwords(str_replace('_', ' ', $expression)); ?>";
         });
+
+        Carbon::setLocale('id');
     }
 }
