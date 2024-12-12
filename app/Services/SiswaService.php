@@ -6,10 +6,11 @@ use App\Enums\JenisKelaminEnum;
 use App\Models\Siswa;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class SiswaService
 {
-    public function __construct()
+    public function __construct(protected UserService $userService)
     {
         //
     }
@@ -77,7 +78,7 @@ class SiswaService
             'alamat' => $result['alamat'],
             'nomor_telepon' => $result['telepon'],
             'asal_sekolah' => $result['asal_sekolah'],
-            'tanggal_diterima' => Carbon::parse($result['tgl_masuk'], 'UTC')->format('d M Y'),
+            'tanggal_diterima' => $result['tgl_masuk'],
             'diterima_dikelas' => $result['diterima_kelas'],
             'kelas_saat_ini' => '-',
             'status' => $result['status'],
@@ -117,14 +118,7 @@ class SiswaService
             ];
 
             switch ($key) {
-                case 'nomor_induk_siswa_nasional':
-                    $form[count($form) - 1]->disabled = true;
-                    break;
-                case 'tempat_lahir_tanggal_lahir':
-                    $form[count($form) - 1]->disabled = true;
-                    break;
                 case 'jenis_kelamin':
-                    $form[count($form) - 1]->disabled = true;
                     $form[count($form) - 1]->type = 'select';
                     $form[count($form) - 1]->options = (new OptionService())->getSelectOptionsByCategoryKey('jenis_kelamin');
 
@@ -143,6 +137,11 @@ class SiswaService
                 case 'nomor_telepon':
                     $form[count($form) - 1]->type = 'tel';
                     break;
+
+                case 'tanggal_diterima':
+                    $form[count($form) - 1]->type = 'date';
+                    $form[count($form) - 1]->value = Carbon::parse($value)->format('Y-m-d');
+                    break;
                 case 'status':
                     $form[count($form) - 1]->type = 'select';
                     $form[count($form) - 1]->options = [
@@ -155,5 +154,82 @@ class SiswaService
         }
 
         return $form;
+    }
+
+    public function getFormEditOrangTuaSiswa(Siswa $siswa)
+    {
+        $data = $this->getDataOrangTuaSiswa($siswa);
+
+        foreach ($data as $key => $value) {
+            // make array of object form
+            $form[] = (object) [
+                'label' => ucwords(str_replace('_', ' ', $key)),
+                'name' => $key,
+                'value' => $value,
+                'type' => 'text',
+                'required' => false,
+                'disabled' => false,
+            ];
+
+            switch ($key) {
+                case 'alamat_orang_tua':
+                    $form[count($form) - 1]->type = 'textarea';
+                    break;
+                case 'nomor_telepon_ayah':
+                    $form[count($form) - 1]->type = 'tel';
+                    break;
+                case 'nomor_telepon_ibu':
+                    $form[count($form) - 1]->type = 'tel';
+                    break;
+            }
+        }
+
+        $form = [
+            (object) [
+                'label' => 'DATA ORANG TUA',
+                'name' => 'DATA ORANG TUA',
+                'value' => 'orang_tua',
+                'type' => 'header',
+                'required' => false,
+                'disabled' => false,
+            ],
+
+            ...$form
+        ];
+
+        return $form;
+    }
+
+
+    public function updateSiswa(Siswa $siswa, $data)
+    {
+        return DB::transaction(function () use ($siswa, $data) {
+            $siswa->update([
+                'nisn' => $data['nomor_induk_siswa_nasional'],
+                'status_keluarga_id' => $data['status_dalam_keluarga'],
+                'ttl' => $data['tempat_lahir_tanggal_lahir'],
+                'anak_ke' => $data['anak_ke'],
+                'agama_id' => $data['agama'],
+                'alamat' => $data['alamat'],
+                'asal_sekolah' => $data['asal_sekolah'],
+                'tgl_masuk' => $data['tanggal_diterima'],
+                'diterima_kelas' => $data['diterima_dikelas'],
+                'status' => $data['status'],
+
+                'nama_ayah' => $data['nama_ayah'],
+                'nama_ibu' => $data['nama_ibu'],
+                'alamat_orang_tua' => $data['alamat_orang_tua'],
+                'pekerjaan_ayah' => $data['pekerjaan_ayah'],
+                'pekerjaan_ibu' => $data['pekerjaan_ibu'],
+                'nomor_telepon_ayah' => $data['nomor_telepon_ayah'],
+                'nomor_telepon_ibu' => $data['nomor_telepon_ibu'],
+            ]);
+
+            $this->userService->updateUser($siswa->user, [
+                'name' => $data['nama_lengkap'],
+                'telepon' => $data['nomor_telepon'],
+            ]);
+            return $siswa;
+        });
     }
 }

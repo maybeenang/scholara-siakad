@@ -2,7 +2,7 @@
     <section class="mx-auto min-h-full w-full max-w-screen-xl space-y-4 px-16 pt-4 text-black">
         <div class="space-y-2 rounded border border-zinc-300 p-2">
             <div class="flex items-center gap-2">
-                <a href="{{ url()->previous() }}">
+                <a href="{{ route('admin.siswa.index') }}">
                     <i class="fa-solid fa-angle-left"></i>
                 </a>
                 <h1 class="font-semibold">DATA SISWA</h1>
@@ -42,10 +42,12 @@
             </div>
 
             <div class="flex items-center justify-end text-black">
-                <button class="bg-yellowCustom px-4 py-2 text-sm font-semibold">
-                    <i class="fa-solid fa-pen"></i>
-                    EDIT DATA ORANG TUA
-                </button>
+                <a href="{{ route('admin.siswa.edit', $siswa->id) }}#orang_tua">
+                    <button class="bg-yellowCustom px-4 py-2 text-sm font-semibold">
+                        <i class="fa-solid fa-pen"></i>
+                        EDIT ORANG TUA
+                    </button>
+                </a>
             </div>
 
             <div class="divide-y divide-zinc-300 rounded-md border border-zinc-300">
