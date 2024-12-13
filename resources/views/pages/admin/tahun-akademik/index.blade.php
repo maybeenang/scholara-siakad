@@ -20,7 +20,7 @@
             </div>
 
             @foreach ($tahunAkademik as $item)
-                @if ($item->id == $currentTahunAkademik->id)
+                @if ($item->id == $currentTahunAkademik->id || $upcomingTahunAkademik->contains($item->id))
                     @continue
                 @endif
 

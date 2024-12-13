@@ -46,7 +46,7 @@ class TahunAkademikService
             'all_tahun_akademik',
             3600,
             function () {
-                return TahunAkademik::query()->latest()->get();
+                return TahunAkademik::query()->orderBy('mulai', 'desc')->get();
             }
         );
     }
