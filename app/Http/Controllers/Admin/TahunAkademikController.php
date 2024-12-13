@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\TahunAkademik;
 use App\Services\TahunAkademikService;
 use Illuminate\Http\Request;
 
@@ -42,9 +43,9 @@ class TahunAkademikController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(TahunAkademik $tahunAkademik)
     {
-        //
+        return view('pages.admin.tahun-akademik.show', compact('tahunAkademik'));
     }
 
     /**

@@ -81,6 +81,13 @@ class MenuSeeder extends Seeder
             [
                 'label' => 'Tahun Ajaran',
                 'route' => 'admin.tahun-akademik.index',
+                'icon' => 'fa-solid fa-graduation-cap',
+                'menu_status_id' => 1,
+                'menu_location_id' => 2,
+            ],
+            [
+                'label' => 'Data Guru',
+                'route' => 'admin.guru.index',
                 'icon' => 'fa-solid fa-person-chalkboard',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,
@@ -88,7 +95,7 @@ class MenuSeeder extends Seeder
             [
                 'label' => 'Data Siswa',
                 'route' => 'admin.siswa.index',
-                'icon' => 'fa-solid fa-graduation-cap',
+                'icon' => 'fa-solid fa-user-graduate',
                 'menu_status_id' => 1,
                 'menu_location_id' => 2,
             ],

@@ -12,9 +12,11 @@
                             <h2>Tahun Ajaran</h2>
                             <h1 class="text-3xl font-semibold">{{ $currentTahunAkademik->name }}</h1>
                         </div>
-                        <button class="rounded-md bg-white px-8 py-2 text-sm font-semibold text-primary">
-                            LIHAT ATURAN & KEBIJAKAN
-                        </button>
+                        <a href="{{ route('admin.tahun-akademik.show', $currentTahunAkademik->id) }}">
+                            <button class="rounded-md bg-white px-8 py-2 text-sm font-semibold text-primary">
+                                LIHAT ATURAN & KEBIJAKAN
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>
