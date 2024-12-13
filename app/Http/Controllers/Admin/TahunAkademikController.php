@@ -3,17 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\TahunAkademikService;
 use Illuminate\Http\Request;
 
 class TahunAkademikController extends Controller
 {
+
+    public function __construct(protected TahunAkademikService $tahunAkademikService) {}
+
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
 
-        return view('pages.admin.tahun-akademik.index');
+        $tahunAkademik = $this->tahunAkademikService->getAllTahunAkademik();
+
+        return view('pages.admin.tahun-akademik.index', compact('tahunAkademik'));
     }
 
     /**

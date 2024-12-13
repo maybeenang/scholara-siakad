@@ -193,6 +193,11 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                    },
                     scales: {
                         y: {
                             categoryPercentage: 0.8,
