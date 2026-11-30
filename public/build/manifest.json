@@ -1,0 +1,21 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-BH7GmN1z.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/images/default-carousel.jpg": {
+    "file": "assets/default-carousel-qumucefd.jpg",
+    "src": "resources/images/default-carousel.jpg"
+  },
+  "resources/images/logo.png": {
+    "file": "assets/logo-CZ3-DG9K.png",
+    "src": "resources/images/logo.png"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B9PkL0dC.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
