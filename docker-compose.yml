@@ -10,6 +10,11 @@ services:
       - redis
     volumes:
       - ./:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   mariadb:
     image: mariadb:11
