@@ -3,7 +3,7 @@
 
     <section class="absolute right-0 top-48 rounded-xl border border-zinc-200 p-8 pr-48 text-primary shadow-xl">
         <div class="w-[300px]">
-            <h1 class="text-center font-semibold">SIAKAD SMA N 1 JATI AGUNG</h1>
+            <h1 class="text-center font-semibold">Scholara SIAKAD</h1>
             <h2 class="text-center">Masuk</h2>
 
             <x-auth-session-status class="my-4" :status="session('status')" />

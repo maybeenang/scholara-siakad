@@ -1,4 +1,4 @@
-# super-octo-goggles
+# Scholara SIAKAD
 
 A **school management platform** built with **Laravel 11 + Livewire 3**, covering students, teachers, classes, subject schedules, and learning modules, with role based access (`RoleEnum`, `JenisKelaminEnum`).
 

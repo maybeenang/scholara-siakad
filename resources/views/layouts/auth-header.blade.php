@@ -10,7 +10,7 @@
         </div>
         <div class="">
             <h1 class="">Sistem Informasi Akademik</h1>
-            <h2 class="text-2xl font-semibold">SMA NEGERI 1 JATI AGUNG</h2>
+            <h2 class="text-2xl font-semibold">SCHOLARA ACADEMY</h2>
         </div>
     </section>
 

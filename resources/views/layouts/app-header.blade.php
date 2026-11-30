@@ -9,7 +9,7 @@
             />
         </div>
         <div class="flex flex-col justify-center gap-0 font-semibold leading-4">
-            <h1 class="">SMA NEGERI 1</h1>
+            <h1 class="">SCHOLARA</h1>
             <h2 class="">JATI AGUNG</h2>
         </div>
     </section>

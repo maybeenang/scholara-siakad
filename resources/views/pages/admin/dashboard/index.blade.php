@@ -12,7 +12,7 @@
 
             <div class="flex flex-col text-right font-semibold">
                 <h1>Sistem Informasi Akademik</h1>
-                <h1>SMA Negeri 1 Jati Agung</h1>
+                <h1>Scholara Academy</h1>
                 <h1 class="mt-8">Tahun ajaran</h1>
             </div>
         </div>

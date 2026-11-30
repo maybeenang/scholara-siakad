@@ -2,7 +2,7 @@
     @include('layouts.home-header')
     <section class="mx-auto max-w-screen-xl py-4">
         <h1 class="text-2xl font-bold">PENGUMUMAN PENERIMA PESERTA DIDIK BARU (PPDB)</h1>
-        <h2 class="">SMA Negeri 1 Jati Agung</h2>
+        <h2 class="">Scholara Academy</h2>
         <div class="mt-4 flex w-full">
             <nav class="w-[200px]">
                 <h1 class="font-semibold">Tahun Ajaran</h1>

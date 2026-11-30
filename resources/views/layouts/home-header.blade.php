@@ -9,7 +9,7 @@
             />
         </div>
         <div class="font-extrabold">
-            <h1>SMA NEGERI 1</h1>
+            <h1>SCHOLARA</h1>
             <h2 class="text-2xl">JATI AGUNG</h2>
         </div>
     </section>

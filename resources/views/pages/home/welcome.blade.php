@@ -15,7 +15,7 @@
                     />
                 </div>
                 <div class="text-white">
-                    <h1 class="text-4xl font-extrabold">SMA NEGERI 1</h1>
+                    <h1 class="text-4xl font-extrabold">SCHOLARA</h1>
                     <h2 class="text-4xl font-extrabold">JATI AGUNG</h2>
                     <p>
                         Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit, nemo impedit fugiat aperiam,

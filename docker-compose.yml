@@ -4,7 +4,10 @@ services:
     ports:
       - "8090:8000"
     environment:
+      - APP_NAME=Scholara SIAKAD
       - APP_ENV=production
+      - APP_DEBUG=false
+      - DEBUGBAR_ENABLED=false
       - DB_CONNECTION=pgsql
       - DB_HOST=apps-postgres
       - DB_PORT=5432
