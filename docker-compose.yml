@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8090:8000"
+    environment:
+      - APP_ENV=production
+    depends_on:
+      - mariadb
+      - redis
+    volumes:
+      - ./:/app
+
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: zees
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  mariadb_data:
