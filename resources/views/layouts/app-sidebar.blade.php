@@ -1,16 +1,7 @@
-<section>
-    <nav class="w-[250px]">
-        <ul class="space-y-4">
-            @foreach ($dashboardMenu as $menu)
-                <li
-                    @class(['px-3 py-2 pr-8 text-sm', 'bg-white' => Route::is($menu['route'])])
-                >
-                    <a href="{{ route($menu['route']) }}" class="flex items-center gap-2 hover:underline">
-                        <i class="{{ $menu['icon'] }} text-sm text-primary"></i>
-                        {{ $menu['label'] }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </nav>
-</section>
+<aside class="scholara-sidebar"><p class="scholara-nav-label">MENU UTAMA</p><nav aria-label="Navigasi akademik"><ul>
+@foreach ($dashboardMenu as $menu)
+    @if ($menu['route'] !== 'dashboard' && Route::has($menu['route']))
+    <li><a href="{{ route($menu['route']) }}" class="scholara-nav-link {{ Route::is($menu['route']) ? 'is-active' : '' }}"><i class="{{ $menu['icon'] }}" aria-hidden="true"></i><span>{{ $menu['label'] }}</span></a></li>
+    @endif
+@endforeach
+</ul></nav><div class="scholara-sidebar-note"><span>✳</span><strong>Semua dalam satu ruang.</strong><p>Kelola kegiatan akademik dengan lebih tertata.</p></div></aside>

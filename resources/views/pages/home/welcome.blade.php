@@ -1,56 +1,5 @@
 <x-guest-layout>
-    @include('layouts.home-header')
-    <section class="relative min-h-96 overflow-clip bg-black/80">
-        <div class="absolute -top-96 -z-10 w-full">
-            <img src="{{ Vite::asset('resources/images/default-carousel.jpg') }}" alt="logo" class="object-cover" />
-        </div>
-
-        <div class="bg mx-auto flex h-96 w-1/2 flex-col justify-center">
-            <div class="flex items-center gap-2">
-                <div class="min-w-[200px] max-w-[200px] flex-1">
-                    <img
-                        src="{{ Vite::asset('resources/images/logo.png') }}"
-                        alt="logo"
-                        class="h-full w-full object-contain"
-                    />
-                </div>
-                <div class="text-white">
-                    <h1 class="text-4xl font-extrabold">SMA NEGERI 1</h1>
-                    <h2 class="text-4xl font-extrabold">JATI AGUNG</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odit, nemo impedit fugiat aperiam,
-                        officia ipsa magni architecto corrupti similique voluptatibus ipsam minus provident molestiae
-                        hic quos accusantium totam adipisci laboriosam! Lorem ipsum dolor sit amet consectetur,
-                        adipisicing elit. Odit, nemo impedit fugiat aperiam, officia ipsa magni architecto corrupti
-                        laboriosam!
-                    </p>
-                </div>
-            </div>
-            <div class="mt-4 flex justify-end">
-                <a href="{{ route('login') }}">
-                    <button class="rounded-md bg-white px-8 py-2 font-semibold uppercase text-blue-800">Masuk</button>
-                </a>
-            </div>
-        </div>
-    </section>
-    <section class="px-8 py-4">
-        <h1 class="mb-4 text-center text-xl font-bold">Struktur Organisasi</h1>
-        <div class="flex justify-center gap-4">
-            <div class="w-[600px] bg-zinc-600"></div>
-            <div class="w-[400px] bg-primary p-4 text-white">
-                <ul class="space-y-4">
-                    @for ($i = 0; $i < 5; $i++)
-                        <li class="">
-                            <p class="text-xs leading-none">
-                                Kepala Sekolah
-                                <span class="block text-lg font-bold">John Doe</span>
-                            </p>
-                        </li>
-                    @endfor
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    @include('layouts.home-footer')
+<header class="public-nav"><a class="scholara-brand" href="{{ route('home.index') }}"><span class="scholara-mark">S</span><span>scholara<small>RUANG AKADEMIK</small></span></a><span class="public-nav-name">Sekolah Cendekia</span><a class="public-login" href="{{ route('login') }}">Masuk ke akun ↗</a></header>
+<main class="public-page"><section class="public-hero"><div><p class="scholara-eyebrow">✳ &nbsp; PLATFORM AKADEMIK SEKOLAH</p><h1>Ruang belajar yang<br><em>lebih tertata.</em></h1><p>Tempat kegiatan akademik bertemu: dari data siswa dan guru hingga jadwal pembelajaran, dalam satu ruang yang mudah diakses.</p><div class="public-actions"><a href="{{ route('login') }}">Masuk ke Scholara <span>↗</span></a><span>Untuk warga Sekolah Cendekia</span></div></div><div class="public-art" aria-hidden="true"><div class="public-art-circle"></div><div class="public-art-card"><small>RUANG BELAJAR</small><strong>Mulai dari<br>hal yang penting.</strong><span>✳</span><div class="public-art-line"></div><p>Belajar, bertumbuh, dan terhubung.</p></div><div class="public-art-tag">✦ &nbsp; Akademik dalam satu tempat</div></div></section>
+<section class="public-features"><div><p class="scholara-eyebrow">DIBUAT UNTUK KESEHARIAN</p><h2>Lebih dekat dengan<br>kegiatan sekolah.</h2></div><article><span>01 / DATA</span><h3>Informasi terorganisir</h3><p>Data siswa, guru, dan kelas tersusun untuk membantu pekerjaan administratif.</p></article><article><span>02 / PEMBELAJARAN</span><h3>Jadwal lebih jelas</h3><p>Temukan informasi pelajaran dan ruang belajar dalam satu tempat.</p></article></section></main><footer class="public-footer">scholara <span>Ruang akademik untuk Sekolah Cendekia</span></footer>
 </x-guest-layout>

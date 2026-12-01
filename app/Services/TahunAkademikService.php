@@ -34,7 +34,7 @@ class TahunAkademikService
                 $currentTahunAkademik = $this->getCurrentTahunAkademik();
                 return TahunAkademik::query()
                     ->where('mulai', '>', $sekarang)
-                    ->whereNot('id', $currentTahunAkademik->id)
+                    ->when($currentTahunAkademik, fn ($query) => $query->whereNot('id', $currentTahunAkademik->id))
                     ->get();
             }
         );

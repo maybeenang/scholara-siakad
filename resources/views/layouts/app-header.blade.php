@@ -1,31 +1,4 @@
-<header class="flex items-center justify-between px-8 py-2 text-primary">
-    <!--logo-->
-    <section class="flex gap-2">
-        <div class="h-16 w-16">
-            <img
-                src="{{ Vite::asset('resources/images/logo.png') }}"
-                alt="logo"
-                class="h-full w-full object-contain"
-            />
-        </div>
-        <div class="flex flex-col justify-center gap-0 font-semibold leading-4">
-            <h1 class="">SMA NEGERI 1</h1>
-            <h2 class="">JATI AGUNG</h2>
-        </div>
-    </section>
+<header class="scholara-topbar">
+    <a href="{{ route('admin.dashboard') }}" class="scholara-brand"><span class="scholara-mark">S</span><span>scholara<small>RUANG AKADEMIK</small></span></a>
+    <div class="scholara-topbar-right"><span class="scholara-school">Sekolah Cendekia <span>·</span> Ruang administrasi</span><span class="scholara-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span><span class="scholara-account">{{ auth()->user()->name }}<small>Administrator</small></span><form method="POST" action="{{ route('logout') }}">@csrf<button class="scholara-logout" title="Keluar">Keluar</button></form></div>
 </header>
-<nav class="relative bg-primary">
-    <div class="absolute h-10 w-8 bg-green-600"></div>
-    <div class="flex w-full justify-end">
-        <button class="bg-yellowCustom flex items-center gap-2 px-4 py-2">
-            <i class="fas fa-user text-xs"></i>
-            @auth
-                {{ auth()->user()->name }}
-            @endauth
-        </button>
-        <button class="flex items-center gap-2 bg-red-700 px-4 py-2 text-white">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            Keluar
-        </button>
-    </div>
-</nav>
