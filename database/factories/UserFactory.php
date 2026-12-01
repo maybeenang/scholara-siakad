@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Models\Option;
 use App\Models\OptionCategory;
-use App\Services\OptionService;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -27,12 +26,13 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        $jenisKelamins = (new OptionService())->getOptionsByCategoryKey('jenis_kelamin');
+        $category = OptionCategory::firstOrCreate(['key' => 'jenis_kelamin'], ['name' => 'Jenis Kelamin']);
+        $gender = Option::firstOrCreate(['option_category_id' => $category->id, 'name' => 'L']);
 
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'jenis_kelamin_id' => array_rand($jenisKelamins),
+            'jenis_kelamin_id' => $gender->id,
             'telepon' => fake()->phoneNumber(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
